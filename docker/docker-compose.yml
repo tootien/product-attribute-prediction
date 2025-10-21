@@ -1,0 +1,12 @@
+#version: '3.8'  # Thêm dòng này để chỉ định phiên bản Docker Compose
+services:
+  suggest_nt1:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: suggest_nt1
+    volumes:      
+      - /data/Backups/01_Config_Files/n_t_suggest/config_file/app.py:/app/app.py
+      - /data/Backups/01_Config_Files/n_t_suggest/config_file/model.pt:/app/model.pt
+      - /data/Backups/01_Config_Files/n_t_suggest/config_file/label_noun_dict.json:/app/label_noun_dict.json
+      - /data/Backups/01_Config_Files/n_t_suggest/config_file/label_type_dict.json:/app/label_type_dict.json
